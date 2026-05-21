@@ -3,6 +3,7 @@ import database.MySqlConnector;
 import model.UserData;
 import java.sql.*;
 
+
 public class UserDao {
     MySqlConnector mysql = new MySqlConnector();
     
@@ -19,6 +20,22 @@ public class UserDao {
         }finally{
             mysql.closeConnection(conn);
         }
+    }
+    
+    public boolean checkUser(UserData user){
+        Connection conn = mysql.openConnection();
+        String sql = "SELECT * FROM users where email = ? or username = ?";
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setString(1, user.getEmail());
+            pstmt.setString(2, user.getUsername());
+            ResultSet result = pstmt.executeQuery();
+            return result.next();
+        } catch (SQLException ex) {
+           System.out.print(ex);
+        } finally {
+            mysql.closeConnection(conn);
+        }
+        return false;
     }
     
     
