@@ -4,7 +4,9 @@
  */
 package class39cb;
 
+import controller.DashboardController;
 import controller.SignupController;
+import view.Dashboard;
 
 import view.signup;
 /**
@@ -19,8 +21,8 @@ public class Class39CB {
     public static void main(String[] args) {
         // TODO code application logic here
       
-        signup signupForm = new  signup();                 
-        SignupController controller= new SignupController(signupForm);  
+        Dashboard signupForm = new  Dashboard();                 
+        DashboardController controller= new DashboardController(signupForm);  
         controller.open();  
     }
     
